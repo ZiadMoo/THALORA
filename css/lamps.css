@@ -1,0 +1,107 @@
+@property --lamp-energy {
+  syntax:'<number>';
+  inherits:true;
+  initial-value:0;
+}
+
+.fixture-card[data-fixture=bedside] { grid-column:1/-1; grid-row:1 }
+.fixture-heading { display:flex; justify-content:space-between; align-items:center; gap:.35rem; flex-wrap:wrap }
+.lamp-hint { text-align:center; font-size:.72rem; line-height:1.2 }
+.lamp-scene {
+  position:relative;
+  isolation:isolate;
+  height:9rem;
+  border-radius:.75rem;
+  color:#f7e5bf;
+  background:linear-gradient(0deg,#513327 0 14%,#89634a 14% 16%,transparent 16%),radial-gradient(ellipse at center top,#86715b,#3f332d);
+  box-shadow:inset 0 0 16px #28190c63;
+  --brass:linear-gradient(90deg,#56381d,#a77b43 30%,#e4bd7b 52%,#926432 79%,#52331c);
+  --control-motion:0;
+}
+.lamp-scene[data-model=table] { height:12.5rem }
+.lamp-model,.lamp-wash,.lamp-pool { position:absolute; inset:0; border-radius:inherit; pointer-events:none }
+.lamp-wash { background:radial-gradient(ellipse at 50% 58%,#fbbc64 0,#dfa34c99 34%,transparent 68%); opacity:calc(var(--lamp-energy) * .91); transform:scale(.85); }
+.lamp-pool { background:radial-gradient(ellipse 60% 28% at 50% 88%,#ffdc92 0,#eaa34d60 57%,transparent 84%); opacity:var(--lamp-energy) }
+.lamp-model > span { position:absolute; left:50%; transform:translateX(-50%) }
+.lamp-shadow { bottom:11%; width:46%; height:10%; border-radius:50%; background:#22160bd9; filter:blur(4px); opacity:calc(.57 + var(--lamp-energy) * .35) }
+.lamp-base { bottom:12%; width:clamp(32px,42%,62px); height:9%; border-radius:50% 50% 30% 30%; background:var(--brass); box-shadow:0 3px 2px #2f1e12aa,inset 0 1px #ffeeac99 }
+.lamp-stem { bottom:19%; width:7px; height:46%; border-radius:7px; background:var(--brass) }
+.lamp-bulb { top:40%; width:17px; height:18%; border-radius:50%; background:radial-gradient(ellipse,#fffdf0,#e9a546 66%,transparent 74%); opacity:calc(.18 + var(--lamp-energy) * .82); filter:drop-shadow(0 0 calc(7px * var(--lamp-energy)) #ffbd58) }
+.lamp-shade {
+  top:17%; width:clamp(62px,68%,118px); height:33%; border-radius:17% 17% 10% 10%;
+  clip-path:polygon(18% 0,82% 0,100% 92%,96% 100%,4% 100%,0 92%);
+  background:repeating-linear-gradient(90deg,#77523428 0 1px,transparent 1px 4px),linear-gradient(95deg,#a98763,#e9d4ac 47%,#b8966c);
+  box-shadow:inset 0 2px #eed5a8,inset 0 -4px #513720a6;
+}
+.lamp-shade::after { content:''; position:absolute; inset:0; background:radial-gradient(ellipse at 49% 75%,#fff9dc 8%,#ffcf80 58%,#af633a); opacity:calc(var(--lamp-energy) * .9); mix-blend-mode:screen }
+.lamp-scene[data-model=table] .lamp-wash { background:radial-gradient(ellipse 43% 61% at 50% 61%,#ffc977 0,#dc965f74 53%,transparent 78%) }
+.lamp-scene[data-model=table] .lamp-stem { width:11px }
+.lamp-scene[data-model=desk] .lamp-stem {
+  top:16%; bottom:17%; left:36%; width:32%; height:auto; transform:none;
+  border:solid #151513; border-width:5px 6px 0 0; border-radius:0 88% 0 0 / 0 48% 0 0;
+  background:none; filter:drop-shadow(1px 0 0 #77746d);
+}
+.lamp-scene[data-model=desk] .lamp-base {
+  left:calc(68% - 3px); bottom:10%; width:31%; height:13%; border-radius:50%;
+  background:linear-gradient(165deg,#4a4844,#272725 55%,#151514);
+  box-shadow:0 3px 0 #121211,0 5px 7px #251b16a8,inset 0 1px #77736a80;
+}
+.lamp-scene[data-model=desk] .lamp-shadow { left:68%; width:39%; bottom:6%; }
+.lamp-scene[data-model=desk] .lamp-bulb { left:35%; top:32%; height:17%; }
+.lamp-scene[data-model=desk] .lamp-shade {
+  left:35%; width:37%; height:26%; top:23%; transform:translateX(-50%) rotate(7deg);
+  border-radius:50% 50% 13% 13% / 92% 92% 12% 12%; clip-path:none;
+  background:radial-gradient(ellipse at 24% 34%,#4d4b46,#21211f 63%,#101010);
+  box-shadow:inset 0 -3px #999183,inset 0 1px #67645d55;
+}
+.lamp-scene[data-model=desk] .lamp-shade::before {
+  content:''; position:absolute; top:-30%; left:39%; width:22%; height:43%; border-radius:30% 30% 6% 6%;
+  background:linear-gradient(90deg,#131312,#45423d 43%,#191918);
+}
+.lamp-scene[data-model=desk] .lamp-shade::after { inset:auto 1% 0; height:18%; border-radius:50%; background:#ffdf9c; box-shadow:0 3px 9px #f9b858 }
+.lamp-scene[data-model=desk] .lamp-wash { background:radial-gradient(ellipse 39% 58% at 34% 56%,#ffd07d88,transparent 72%) }
+.lamp-scene[data-model=desk] .lamp-pool { background:radial-gradient(ellipse 36% 22% at 34% 88%,#ffdf98,#dda14b45 57%,transparent 83%) }
+.lamp-scene[data-model=floor] .lamp-shade { top:10%; width:46%; height:26% }
+.lamp-scene[data-model=floor] .lamp-stem { height:57%; width:5px }
+.lamp-scene[data-model=floor] .lamp-bulb { top:28% }
+.lamp-scene[data-model=pendant] .lamp-stem { top:0; height:35%; width:4px }
+.lamp-scene[data-model=pendant] .lamp-base { top:0; bottom:auto; height:6%; width:24% }
+.lamp-scene[data-model=pendant] .lamp-shade { top:26%; height:25%; border-radius:80% 80% 12% 12%; background:linear-gradient(145deg,#cfad74,#78502c 70%,#55341c) }
+.lamp-scene[data-model=vanity] .lamp-shade { width:20%; height:45%; top:21%; border-radius:25%; clip-path:none; background:linear-gradient(95deg,#aba393,#fbf2d8 46%,#8c8473) }
+.lamp-scene[data-model=vanity] .lamp-base { width:33%; height:24%; bottom:38%; border-radius:.5rem }
+.lamp-scene[data-model=vanity] :is(.lamp-stem,.lamp-shadow) { display:none }
+.lamp-scene[data-model=lantern] .lamp-shade { top:24%; width:40%; height:45%; border:4px solid #503519; border-radius:38% 38% 10% 10%; clip-path:none; background:repeating-linear-gradient(90deg,#6b442e 0 2px,#c8a97a77 2px 10px) }
+.lamp-scene[data-model=lantern] .lamp-base { width:47% }
+.lamp-control-anchor { position:absolute; z-index:2; top:75%; left:61%; width:0; height:0 }
+[data-mechanism=chain] .lamp-control-anchor { top:48%; left:calc(50% + 33px) }
+[data-mechanism=touch] .lamp-control-anchor { top:69%; left:50% }
+[data-mechanism=rotary] .lamp-control-anchor { top:78%; left:63% }
+[data-mechanism=toggle] .lamp-control-anchor { top:66%; left:71% }
+[data-mechanism=foot] .lamp-control-anchor { top:87%; left:72% }
+[data-model=desk] .lamp-control-anchor { top:82%; left:61% }
+.lamp-control { position:absolute; display:grid; place-items:center; inset:-22px auto auto -22px; width:44px; height:44px; padding:0; border:0; border-radius:50%; background:none; touch-action:none; user-select:none; cursor:pointer }
+.lamp-control:focus-visible { outline:2px solid #fff3c2; outline-offset:-3px }
+.lamp-control > span { display:block; width:16px; height:12px; border-radius:5px; background:var(--brass); border:1px solid #573819; box-shadow:0 2px 4px #291e16bd; transform:translateY(calc(var(--control-motion) * 3px)) }
+[data-mechanism=chain] .lamp-control { cursor:grab }
+[data-mechanism=chain] .lamp-control:active { cursor:grabbing }
+[data-mechanism=chain] .lamp-control > span { width:12px; height:15px; border-radius:58% 58% 45% 45%; background:radial-gradient(ellipse at 38% 32%,#ffe1a0,#b58348 48%,#613b24 85%) }
+.lamp-chain i { position:absolute; left:-.5px; top:0; width:1px; background:#ae854f; transform-origin:top center; pointer-events:none }
+.lamp-chain i::after { content:''; position:absolute; bottom:-1px; left:-1px; width:3px; height:3px; border-radius:50%; background:radial-gradient(at 35% 30%,#fff0ae,#b08450 65%,#4e2f16); box-shadow:0 1px 1px #382519 }
+[data-mechanism=rotary] .lamp-control > span { width:22px; height:22px; border-radius:50%; transform:rotate(var(--control-motion,0deg)); background:conic-gradient(#e2c590,#71502f,#dbb87d,#694221,#e2c590) }
+[data-mechanism=rotary] { --control-motion:0deg }
+[data-mechanism=rotary] .lamp-control > span::before { content:''; position:absolute; top:2px; left:9px; width:2px; height:5px; background:#382612; border-radius:2px }
+[data-mechanism=toggle] .lamp-control > span { width:22px; height:28px; border-radius:5px; transform:none; display:grid; place-items:center; background:#af8a5d }
+[data-mechanism=toggle] .lamp-control > span::before { content:''; width:6px; height:13px; border-radius:2px; background:#fcdfaa; box-shadow:0 2px 3px #322215; transform:perspective(35px) rotateX(calc(24deg - var(--control-motion) * 30deg)) }
+[data-mechanism=toggle] .lamp-control[aria-pressed=true] > span::before { transform:perspective(35px) rotateX(calc(-24deg + var(--control-motion) * 30deg)) }
+[data-mechanism=touch] .lamp-control > span { width:21px; height:21px; border-radius:50%; border:2px solid #edcf98; background:#282d2d; box-shadow:0 0 calc(8px * var(--control-motion)) #ffe2a8 }
+[data-mechanism=foot] .lamp-control > span { width:27px; height:14px; background:linear-gradient(#635046,#2b211c) }
+[data-model=desk] .lamp-control > span {
+  width:10px; height:7px; border:1px solid #969188; border-radius:50%;
+  background:linear-gradient(#6d6962,#262523); box-shadow:0 1px 2px #0b0a09;
+  transform:translateY(calc(var(--control-motion) * 2px));
+}
+[data-model=desk] .lamp-control[aria-pressed=true] > span { border-color:#e2b87c; }
+@media(prefers-reduced-motion:no-preference) {
+  .lamp-scene { transition:--lamp-energy .65s cubic-bezier(.19,.85,.35,1) }
+  .lamp-wash { transform:scale(calc(.85 + var(--lamp-energy) * .15)) }
+}

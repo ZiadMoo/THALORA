@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Thalora Resort – Restaurant Menu</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Lora:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f7ecd9;--card:#fff8ea;--ink:#3b1a1f;--muted:#7d5f58;--wine:#7a1226;--onwine:#f7ecd9;--gold:#b98a3e;--line:#e2cfa9;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#1d0c11;--card:#2a1319;--ink:#f3e6cf;--muted:#c2a79d;--wine:#8f1b34;--onwine:#f7ecd9;--gold:#d4a95a;--line:#4a2a2f}}
+:root[data-theme="dark"]{--bg:#1d0c11;--card:#2a1319;--ink:#f3e6cf;--muted:#c2a79d;--wine:#8f1b34;--onwine:#f7ecd9;--gold:#d4a95a;--line:#4a2a2f}
+html{scroll-padding-top:env(safe-area-inset-top,0px);background:var(--bg)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 15px/1.55 Lora,Georgia,serif}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:10}
+header{text-align:center;padding:34px 20px 18px;color:var(--wine)}
+header svg{width:46px;height:auto;color:var(--wine)}
+h1{margin:6px 0 0;font:700 46px/1 "Cormorant Garamond",Georgia,serif;letter-spacing:.02em}
+.sub{color:var(--gold);letter-spacing:.42em;font:600 15px "Cormorant Garamond",Georgia,serif;margin:6px 0 0 .42em}
+.tag{color:var(--muted);font-size:13px;margin:12px 0 0}
+nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:11;background:var(--bg);border-bottom:1px solid var(--line);display:flex;gap:8px;overflow-x:auto;padding:10px 14px;scrollbar-width:none}
+nav::-webkit-scrollbar{display:none}
+nav button{flex:none;font:500 14px Lora,Georgia,serif;color:var(--wine);background:transparent;border:1px solid var(--gold);border-radius:999px;padding:7px 15px;cursor:pointer}
+nav button.on{background:var(--wine);color:var(--onwine);border-color:var(--wine)}
+nav button:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+main{max-width:680px;margin:0 auto;padding:6px 16px 10px}
+section{scroll-margin-top:64px;padding-top:26px}
+h2{margin:0 0 6px;text-align:center;font:700 32px/1.1 "Cormorant Garamond",Georgia,serif;font-style:italic;color:var(--onwine);background:var(--wine);border:1px solid var(--gold);border-radius:999px;padding:8px 18px}
+h3{margin:22px 0 4px;font:600 23px "Cormorant Garamond",Georgia,serif;font-style:italic;color:var(--wine);border-bottom:1px solid var(--gold);padding-bottom:3px}
+.it{padding:11px 0;border-bottom:1px solid var(--line)}
+.r{display:flex;justify-content:space-between;align-items:baseline;gap:12px}
+.n{font:700 19px/1.25 "Cormorant Garamond",Georgia,serif;color:var(--ink)}
+.p{flex:none;font-size:13px;font-weight:500;color:var(--onwine);background:var(--wine);border-radius:999px;padding:2px 11px;white-space:nowrap}
+.d{margin:3px 0 0;color:var(--muted);font-size:13px;line-height:1.5}
+footer{text-align:center;color:var(--muted);font-size:13px;padding:30px 20px 40px}
+footer b{display:block;color:var(--wine);font:600 19px "Cormorant Garamond",Georgia,serif;font-style:italic;margin-bottom:6px}
+</style>
+</head>
+<body>
+<header>
+<svg viewBox="0 0 40 34" fill="currentColor" aria-hidden="true"><path d="M20 0 2 9h36zM4 11h32v3H4zM7 15h4v14H7zm8 0h4v14h-4zm6 0h4v14h-4zm8 0h4v14h-4zM3 30h34v4H3z"/></svg>
+<h1>Thalora</h1>
+<p class="sub">RESORT</p>
+<p class="tag">Main Restaurant Menu</p>
+</header>
+<nav id="n" aria-label="Menu sections"></nav>
+<main id="m"></main>
+<footer><b>Good food, great moments</b>Prices in Egyptian pounds (EGP) and US dollars ($).<br>Please tell your server about any food allergies.</footer>
+<script>
+const D=`
+## Main Dishes
+# Meat
+Grilled Ribeye Steak|1300|Ribeye Steak, Olive Oil, Butter, Garlic, Fresh Rosemary
+Grilled Lamb Chops|1050|Lamb Chops, Olive Oil, Garlic, Lemon Juice, Fresh Rosemary, Butter
+Grilled Beef Fillet with Mushroom Sauce|900|Beef Fillet, Fresh Mushrooms, Cooking Cream, Butter, Olive Oil, Garlic, Onion, Beef Stock
+Beef Sofrito|650|Beef, Onion, Bell Pepper, Mushroom, Lemon Juice, Garlic, Olive Oil, Beef Stock, Butter
+Beef Souvlaki|550|Beef, Olive Oil, Lemon Juice, Garlic, Onion, Tomatoes
+Fatta with Meat|500|Beef Cubes, White Rice, Toasted Bread, Beef Broth, Tomato Sauce, Garlic, Ghee, Vinegar
+# Chicken
+Chicken Mandi|850|Chicken, Basmati Rice, Onion, Tomato, Olive Oil, Ghee, Chicken Stock, Raisins, Almonds, Marinade
+Chicken Gyro|800|Chicken Breast, Pita Bread, Olive Oil, Tomato, Butter, Marinade
+Greek Lemon Chicken|700|Chicken Breast, Potato, Carrot, Olive Oil, Chicken Stock, Marinade
+Chicken Fettuccine|700|Chicken Breast, Fettuccine Pasta, Mushroom, Milk, Butter, Olive Oil, Garlic, Onion, Parmesan Cheese, Fresh Parsley
+Chicken Souvlaki|650|Chicken Breast, Red Onion, Red Pepper, Green Pepper, Yellow Pepper, Olive Oil, Marinade
+Grilled Chicken with Special Marinade|600|Chicken, Yogurt, Onion, Tomato, Oil, Garlic, Vinegar
+# Seafood
+Grilled Salmon|1350|Fresh Salmon, Olive Oil, Lemon Juice, Butter, Marinade
+Seafood Mix|1100|Peeled Shrimp, Fish Fillet, Calamari, Mussels, Crab Meat, Garlic, Onion, Butter, Olive Oil, Lemon Juice, Cooking Cream, Fresh Parsley
+Seafood Souvlaki|1050|Shrimp, Fish Fillet, Squid, Red Bell Pepper, Green Bell Pepper, Red Onion, Cherry Tomatoes, Olive Oil, Marinade
+Grilled Mullet Fish|800|Fresh Mullet Fish, Garlic, Lemon Juice, Vegetable Oil, Lemon Wedges, Fresh Parsley, Wheat Bran
+Grilled Singari Fish|750|Sea Bass, Tomatoes, Onions, Green Pepper, Bell Peppers, Garlic, Lemon Juice, Olive Oil
+Fried Tilapia|650|Fresh Tilapia, Wheat Flour, Corn Flour, Marinade, Vegetable Oil
+## Sides
+# Rice
+Basmati Rice with Nuts|335|Basmati Rice, Blanched Almonds, Cashew Nuts, Pistachios, Raisins, Onion, Butter or Ghee, Chicken or Vegetable Stock, Cinnamon, Cardamom
+Greek Saffron Rice (Pilavi)|300|Basmati Rice, Chicken Stock, Saffron, Unsalted Butter, Olive Oil, White Onion, Minced Garlic, Yellow Raisins, Peeled Almonds
+Greek Lemon Rice – Rizi Lemonato|275|Basmati Rice, Vegetable Stock, White Onion, Minced Garlic, Unsalted Butter, Olive Oil, Lemon, Fresh Parsley, Fresh Dill, Fresh Mint, Fresh Oregano
+Sayadiya Rice|235|Egyptian Rice, White Onion, Garlic, Fish Stock, Unsalted Butter, Cinnamon
+Spanakorizo – Greek Spinach Rice|195|Medium-Grain Rice, Fresh Spinach, Chopped Onion, Green Onion, Minced Garlic, Fresh Dill, Olive Oil, Vegetable Stock, Fresh Lemon
+Vermicelli Rice|125|Egyptian Rice, Vermicelli, Butter, Vegetable Stock Powder
+# Pasta
+Orzo Pasta with Shrimp in Red Sauce|485|Peeled Shrimp, Orzo Pasta, Fresh Strained Tomato Juice, Tomato Paste, Butter, Finely Chopped Onion, Crushed Garlic, Bell Pepper, Hot Pepper, Chopped Fresh Coriander
+Greek Pasta with Feta & Graviera|450|Pasta, Grated Graviera Cheese, Feta, Whole Milk, Natural Butter, White Flour, Chopped Green Onions, Garlic, Cherry Tomatoes, Oregano, Chopped Parsley, Chopped Basil, Grated Nutmeg, Red Pepper Flakes
+# Vegetables & Legumes
+Gigantes Plaki with Sausage & Graviera|435|Dried Giant White Beans, Greek Sausage, Graviera Cheese, Fresh Tomatoes, Tomato Sauce, Onion, Garlic, Olive Oil, Parsley, Oregano
+Green Peas with Carrots|350|Green Peas, Diced Carrots, Minced Onion, Minced Garlic, Tomato Paste, Butter
+Grilled Vegetables|105|Eggplant, Zucchini, Bell Peppers, Cherry Tomatoes, Mushrooms, Red Onion, Olive Oil, Lemon Juice
+Greek Potatoes with Lemon, Garlic & Oregano|95|Cubed Potatoes, Olive Oil, Lemon Juice, Chicken Broth, Garlic, Dijon Mustard, Oregano
+## Soups
+# Seafood Soups
+Creamy Seafood Soup|455|Peeled Shrimp, Calamari, Fish Fillet, Crab Meat, Chopped Onion, Minced Garlic, Bell Pepper, Butter, Flour, Cooking Cream, Fish Stock, Milk, Cumin, Lemon Juice, Parsley
+Cream of Shrimp Soup|378|Small Shrimp, Cooking Cream, Butter, Flour, Chopped Onion, Garlic, Fish Stock, Milk, Lemon Juice, Chopped Parsley
+# Chicken Soups
+Cream of Chicken Soup|282|Chicken Breast, Cooking Cream, Milk, Butter, Flour, Onion, Garlic, Chicken Stock, Nutmeg, Parsley
+Chicken Vermicelli Soup|150|Chicken Breast, Vermicelli, Onion, Diced Carrots, Garlic, Butter, Chicken Broth, Cardamom, Bay Leaf, Parsley
+# Creamy Soups
+Creamy Tomato Soup|274|Tomatoes, Cooking Cream, Onion, Garlic, Chicken Broth, Basil, Butter
+Mushroom Cream Soup|273|Fresh Mushrooms, Cooking Cream, Milk, Chicken Stock, Butter, Flour, Onion, Garlic, Parsley
+## Appetizers
+# Cold Appetizers
+Muhammara|320|Roasted Red Bell Pepper, Walnuts, Breadcrumbs, Pomegranate Molasses, Olive Oil, Minced Garlic, Lemon Juice
+Dolmades|240|Grape Leaves, Onion, Fresh Parsley, Fresh Dill, Fresh Mint, Olive Oil, Lemon Juice
+Tzatziki|206|Greek Yogurt, Cucumber, Garlic, Olive Oil
+# Cheese Appetizers
+Cheese Saganaki|315|Feta Cheese, All-Purpose Flour, Eggs, Olive Oil, Lemon Juice, Oregano
+Cheese Sambousek|260|All-Purpose Flour, Feta Cheese, Mozzarella Cheese, Grated Roumy Cheese, Butter, Egg, Chopped Fresh Parsley, Vegetable Oil
+# Seafood Appetizers
+Fried Calamari Rings|556|Cleaned Calamari Rings, All-Purpose Flour, Cornstarch, Eggs, Milk, Lemon Juice, Minced Garlic, Vegetable Oil
+## Salads
+# Mixed Salads
+Seafood Salad|639|Shrimp, Squid, Crab, Bell Pepper, Celery, Onion, Dill, Olive Oil, Lemon Juice, Mayonnaise, Garlic, Paprika
+Arugula Salad with Parmesan|461|Rocket, Cherry Tomatoes, Mushrooms, Parmesan Cheese, Toasted Pine Nuts, Olive Oil, Vinegar, Honey, Mustard
+Mediterranean Chickpea Salad|213|Chickpeas, Cucumber, Tomatoes, Bell Pepper, Onion, Parsley, Olive Oil, Lemon Juice, Cumin
+Beetroot Yogurt Salad|140|Beetroot, Yogurt, Walnuts, Dill, Garlic, Olive Oil, Apple Cider Vinegar
+Russian Salad|137|Potatoes, Carrots, Green Peas, Mayonnaise, Pickles, Hard-Boiled Eggs, Vinegar
+Coleslaw Salad|83|Cabbage, Carrots, Mayonnaise, Milk, Sugar, Vinegar, Onion
+# Greek Salads
+Tzatziki Salad|240|Greek Yogurt, Cucumber, Garlic, Olive Oil, Lemon Juice, Fresh Dill
+Greek Salad|200|Greek Feta Cheese, Tomatoes, Cucumber, Red Onion, Olive Oil, Black Olives, Oregano, Lemon Juice, Green Bell Pepper
+Greek Chickpea Salad|190|Chickpeas, Tomato, Cucumber, Feta Cheese, Onion, Olives, Parsley, Garlic, Oregano, Olive Oil, Lemon Juice
+Greek Potato Salad|170|Boiled Potatoes, Red Onion, Olive Oil, Lemon Juice, Garlic, Oregano, Greek Feta Cheese
+Dakos Salad|98.47|Barley Bread, Tomatoes, Feta Cheese, Olives, Oregano, Olive Oil
+# Eastern Salads
+Tabbouleh Salad|216|Parsley, Tomatoes, Bulgur, Onion, Mint, Olive Oil, Lemon Juice, Allspice
+Middle Eastern Tahini Salad|200|Tahini, Lemon Juice, Vinegar, Garlic, Olive Oil, Cumin, Chili Powder
+Fattoush Salad|178|Lettuce, Tomatoes, Cucumber, Radishes, Onion, Parsley, Mint, Lebanese Bread, Olive Oil, Lemon Juice, Pomegranate Molasses, Sumac
+Baba Ghanoush|135|Eggplant, Tahini, Yogurt, Lemon Juice, Garlic, Olive Oil, Parsley, Cumin
+## Desserts
+# Greek Desserts
+Baklava|230|Phyllo Dough, Butter, Almonds, Sugar, Ground Cinnamon, Lemon Juice, Pistachios, Honey
+Mosaiko|175|Tea Biscuits, Dark Chocolate, Butter, Cocoa Powder, Sugar, Milk, Vanilla Extract, Whipping Cream
+Banoffee Pie|171|Digestive Biscuits, Butter, Sweetened Condensed Milk, Sugar, Bananas, Whipping Cream, Vanilla Extract, Chocolate Shavings
+Galaktoboureko|122|Milk, Semolina, Sugar, Eggs, Butter, Vanilla, Lemon Zest, Phyllo Dough, Lemon Juice, Pistachios, Ground Cinnamon
+Semolina Halva|106|Semolina, Butter, Sugar, Vegetable Oil, Ground Cinnamon, Vanilla Extract, Ground Almonds
+# Eastern Desserts
+Om Ali|262|Puff Pastry, Milk, Fresh Cream, Sugar, Butter, Raisins, Desiccated Coconut, Almonds, Vanilla, Hazelnut, Pistachio
+Basbousa|202|Semolina, Sugar, Yogurt, Melted Ghee, Desiccated Coconut, Baking Powder, Vanilla, Tahini
+Esh El Saraya|150|White Bread (Toast), Sugar, Lemon Juice, Rose Water, Fresh Cream, Milk, Cornstarch, Vanilla, Crushed Pistachios
+Rice Pudding|135|Rice, Milk, Sugar, Cornstarch, Mastic, Pistachio
+## Beverages
+# Juices & Mojitos
+Cranberry Spritz|280
+Tropical Sunset|280
+Virgin Mule|270
+Lavender Lemonade|270
+Passion Fruit Mojito|260
+Peach Mojito|260
+Strawberry Mojito|260
+Coconut Cooler|260
+Blueberry Mojito|250
+Watermelon Mojito|250
+Pina Colada|240
+Classic Mojito|230
+Kiwi Juice|190
+Orange Juice|180
+Pomegranate Juice|180
+Strawberry Juice|170
+Mango Juice|160
+Guava Juice|160
+Watermelon Juice|150
+Pineapple Juice|150
+Fresh Lemonade|150
+Lemon Mint|150
+# Zeus’ Collection
+Zeus Thunder|300
+Poseidon’s Blue|300
+Aphrodite’s Kiss|300
+Apollo Gold|300
+Athena’s Wisdom|280
+# Gods of Olympus
+Neptune’s Secret|300
+Santorini Breeze|290
+Island Paradise|290
+Aegean Blue|280
+Sun of Greece|280
+Crystal Wave|280
+Emerald Breeze|280
+Mykonos Breeze|280
+# Milkshakes & Smoothies
+Mango Greek Delight|250
+Blueberry Smoothie|250
+Avocado Smoothie|250
+Nutella Milkshake|240
+Pistachio Milkshake|240
+Mixed Berry Smoothie|240
+Tropical Smoothie|240
+Oreo Milkshake|230
+Lotus Milkshake|230
+Peach Smoothie|230
+Mango Smoothie|220
+Strawberry Smoothie|220
+Banana Smoothie|220
+Vanilla Milkshake|210
+Strawberry Milkshake|210
+# Coffee
+Mocha|160
+Caramel Latte|160
+Freddo Espresso|140
+Freddo Cappuccino|140
+Cappuccino|135
+Caffe Latte|135
+Greek Coffee|130
+Turkish Coffee|130
+Espresso|110
+# Tea
+Hibiscus|140
+Ginger Lemon Tea|140
+Anise|130
+Chamomile|130
+Earl Grey Tea|120
+English Breakfast Tea|120
+Turkish Tea|120
+Egyptian Red Tea|110
+Green Tea|110
+Fresh Mint Tea|110
+`;
+const root=document.getElementById("m"),nav=document.getElementById("n"),btns=[];
+const mk=(t,c,x,p)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;p.appendChild(e);return e};
+const usd=e=>{const v=e/50;return "$"+(Number.isInteger(v)?v:v.toFixed(2))};
+let sec;
+D.trim().split("\n").forEach(l=>{
+  if(l.startsWith("## ")){
+    const s=sec=mk("section","",null,root),t=l.slice(3);
+    s.id="s"+btns.length;mk("h2","",t,s);
+    const b=mk("button","",t,nav);btns.push(b);
+    b.onclick=()=>s.scrollIntoView({behavior:"smooth",block:"start"});
+  }else if(l.startsWith("# ")){mk("h3","",l.slice(2),sec)}
+  else{
+    const [n,e,d]=l.split("|"),it=mk("div","it",null,sec),r=mk("div","r",null,it);
+    mk("span","n",n,r);mk("span","p",e+" EGP | "+usd(+e),r);
+    if(d)mk("p","d",d,it);
+  }
+});
+const io=new IntersectionObserver(es=>es.forEach(x=>{
+  if(x.isIntersecting){const i=+x.target.id.slice(1);btns.forEach((b,j)=>b.classList.toggle("on",i===j));
+    btns[i].scrollIntoView({inline:"center",block:"nearest"});}
+}),{rootMargin:"-30% 0px -65% 0px"});
+root.querySelectorAll("section").forEach(s=>io.observe(s));
+</script>
+</body>
+</html>

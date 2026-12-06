@@ -1,0 +1,22 @@
+:root {
+  --burgundy: #651f2b;
+  --burgundy-deep: #35141a;
+  --wine: #8d3d48;
+  --gold: #c6a46a;
+  --gold-light: #e2c993;
+  --ivory: #f5f0e6;
+  --cream: #fffaf1;
+  --ink: #24171a;
+  --muted: #85777a;
+  --green: #61705f;
+  --white: #fff;
+  --line: rgba(198, 164, 106, .28);
+  --shadow: 0 18px 50px rgba(31, 17, 19, .16);
+  --radius-sm: 12px;
+  --radius-md: 20px;
+  --radius-lg: 28px;
+  --nav-height: 78px;
+  --header-height: 72px;
+  --serif: "Cormorant Garamond", Georgia, serif;
+  --sans: "DM Sans", "Noto Sans Arabic", "Noto Sans SC", sans-serif;
+}

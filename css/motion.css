@@ -1,0 +1,15 @@
+.sidebar { transition:transform .44s cubic-bezier(.22,1,.36,1),visibility .44s }
+.overlay { transition:opacity .35s ease,visibility .35s }
+.btn-main,.btn-soft,.chip,.icon-btn,.service-tile,.nav-link { transition:background .2s,border-color .2s,transform .22s,box-shadow .22s }
+.btn-main:active:not(:disabled),.btn-soft:active:not(:disabled),.icon-btn:active:not(:disabled) { transform:scale(.96) }
+.service-tile .tile-arrow,.dish-photo img { transition:transform .5s cubic-bezier(.22,1,.36,1) }
+.service-tile:hover { transform:translateY(-3px); box-shadow:0 8px 22px #391a1410; border-color:#bd9c75 }
+.food-card:hover img { transform:scale(1.055) }
+.window i { transition:transform 1s cubic-bezier(.2,.72,.18,1) }
+.spinner { width:16px; height:16px; border:1px solid #ffffff65; border-top-color:white; border-radius:50%; animation:spin .65s linear infinite }
+@keyframes spin { to { transform:rotate(360deg) } }
+.quantity-pop { animation:pop .3s cubic-bezier(.2,.8,.2,1) }
+@keyframes pop { 50% { transform:scale(1.2); color:var(--wine) } }
+@media(prefers-reduced-motion:reduce) {
+  *,*::before,*::after { animation-duration:.01ms!important; transition-duration:.01ms!important; scroll-behavior:auto!important }
+}

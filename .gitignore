@@ -1,0 +1,11 @@
+.env
+.env.*
+!.env.example
+.DS_Store
+Thumbs.db
+desktop.ini
+*.log
+__pycache__/
+node_modules/
+.idea/
+.vscode/
