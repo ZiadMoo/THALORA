@@ -276,7 +276,8 @@
 }
 @media(width < 900px) {
   .content:has(.home-journey) { padding:0 }
-  .home-journey { --journey-height:calc(100dvh - var(--journey-top)) }
+  /* Keep scroll distances stable as mobile browser toolbars show and hide. */
+  .home-journey { --journey-height:calc(100svh - var(--journey-top)) }
   .journey-chapters { gap:0 }
   .journey-chapter,.has-scroll-motion .journey-stage { border-radius:0 }
   .journey-chapter { min-height:var(--journey-height) }
