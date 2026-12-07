@@ -165,7 +165,7 @@ export function mountHomeJourney(root) {
 
       function measure() {
         stops = chapters.map(chapter => chapter.offsetTop - chapters[0].offsetTop);
-        stops.push(stops[last] + stage.offsetHeight);
+        stops.push(stops[last] + chapters[last].offsetHeight);
         return stops[last + 1];
       }
 
