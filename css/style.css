@@ -55,8 +55,13 @@ p { color:var(--muted) }
 .login-languages select { border:0; background:transparent; color:inherit; min-height:44px; max-width:9rem }
 .login-languages option { color:var(--ink); background:var(--paper) }
 .login-slideshow-toggle { inset-inline-start:1rem; inset-block-end:1rem; min-height:44px; padding-inline:.9rem; font-size:.8rem }
-.login-content { width:min(100%,410px); padding:clamp(1.15rem,3vw,2rem); text-align:center; background:#fff7e9ec; border:1px solid #fff7e9a6; border-radius:1.25rem; box-shadow:0 16px 60px #25121d52; backdrop-filter:blur(12px) }
-.login-logo { width:clamp(82px,10vw,120px); height:auto; margin:0 auto .65rem; border-radius:50% 50% 5px 5px; mix-blend-mode:multiply }
+.login-content {
+  width:min(100%,410px); padding:clamp(1.15rem,3vw,2rem); text-align:center;
+  background:linear-gradient(180deg,#22131e58,#22131e88); border:1px solid #fff7e966;
+  border-radius:1.25rem; box-shadow:0 16px 60px #25121d52; color:#fff8ed;
+  text-shadow:0 1px 5px #190e16,0 1px 2px #190e16;
+}
+.login-logo { width:clamp(82px,10vw,120px); height:auto; margin:0 auto .65rem; border-radius:50% 50% 5px 5px }
 .login-content h1 { font-size:clamp(2.1rem,4vw,3.25rem); margin:.35rem 0 .6rem }
 .login-content > p:not(.eyebrow) { font-size:.88rem }
 .login-content form { display:grid; text-align:start; gap:.75rem; margin-block:1.2rem 1rem }
@@ -65,25 +70,20 @@ p { color:var(--muted) }
 .password-wrap input { padding-inline-end:3.2rem }
 .password-wrap button { position:absolute; inset-block:0; inset-inline-end:0; border:0; background:none }
 .form-error { color:#a12f30; font-size:.87rem }
-.login-help { padding-block-start:1rem; border-block-start:1px solid var(--line) }
+.login-content :is(h1,p,.login-replay,.password-wrap button) { color:inherit }
+.login-content .eyebrow { color:#ffe5b9 }
+.login-content .form-error { color:#ffcec7 }
+.login-content .field input { background:#231821a6; border-color:#fff7e9a6; color:#fff8ed }
+.login-help { padding-block-start:1rem; border-block-start:1px solid #fff7e966 }
 @media(max-width:849px) {
   .login-background img:not(:first-child) { object-position:33% 46% }
-  .login-content {
-    background:linear-gradient(180deg,#22131e58,#22131e88);
-    border-color:#fff7e966;
-    backdrop-filter:none;
-    color:#fff8ed;
-    text-shadow:0 1px 5px #190e16,0 1px 2px #190e16;
-  }
-  .login-content :is(h1,p,.login-replay,.password-wrap button) { color:inherit }
-  .login-content .eyebrow { color:#ffe5b9 }
-  .login-content .form-error { color:#ffcec7 }
-  .login-content .login-logo { mix-blend-mode:normal }
-  .login-content .field input { background:#231821a6; border-color:#fff7e9a6; color:#fff8ed }
-  .login-content .login-help { border-color:#fff7e966 }
 }
 @media(min-width:850px) {
-  .login-side { justify-items:end; padding:5.25rem clamp(2rem,7vw,9rem) 3rem }
+  .login-side { padding:2rem 1rem }
+  .login-content { width:min(100%,440px); padding:1.5rem }
+  .login-content h1 { font-size:2.65rem }
+  [lang="ar"] .login-content h1 { font-size:2.2rem }
+  .login-logo { width:96px }
   .login-background::after { background:linear-gradient(0deg,#24151c78,transparent 37%) }
   .login-languages { inset-block-start:1.75rem; inset-inline-end:2rem }
   .login-slideshow-toggle { inset-inline-start:2rem; inset-block-end:1.75rem }

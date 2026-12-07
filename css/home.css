@@ -274,3 +274,11 @@
 @media(prefers-reduced-motion:reduce) {
   .journey-chapter { min-height:clamp(25rem,70svh,44rem) }
 }
+@media(width < 900px) {
+  .content:has(.home-journey) { padding:0 }
+  .home-journey { --journey-height:calc(100dvh - var(--journey-top)) }
+  .journey-chapters { gap:0 }
+  .journey-chapter,.has-scroll-motion .journey-stage { border-radius:0 }
+  .journey-chapter { min-height:var(--journey-height) }
+  .service-environment { inset-block-end:0; height:auto }
+}

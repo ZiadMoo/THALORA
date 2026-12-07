@@ -1,4 +1,7 @@
 .shell { min-height:100svh }
+@media(width < 900px) {
+  .shell { overflow-x:clip }
+}
 .topbar { position:sticky; top:0; z-index:4; min-height:64px; padding:.55rem 1rem; display:flex; align-items:center; gap:.7rem; justify-content:space-between; background:var(--paper); border-bottom:1px solid var(--line) }
 .topbar-actions { display:flex; align-items:center; gap:.4rem; min-width:0 }
 .header-language { position:relative; gap:.22rem; padding-inline:.44rem }
